@@ -1,5 +1,5 @@
 // Service Worker for Bangla Digital Library PWA
-const CACHE_NAME = 'bangla-library-v1.0.5';
+const CACHE_NAME = 'bangla-library-v1.0.6';
 
 const PRECACHE_URLS = [
   '/',
@@ -15,7 +15,8 @@ const PRECACHE_URLS = [
   '/covers/arober-gotro.png',
   '/covers/nobojatoker-nam.png',
   '/covers/makkar-power-politics.png',
-  '/covers/poro.png'
+  '/covers/poro.png',
+  '/covers/rabbana-dua.png'
 ];
 
 // Install: Pre-cache core assets

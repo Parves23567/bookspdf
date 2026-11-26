@@ -267,7 +267,7 @@ export default function App() {
 
       {/* ড্যাশবোর্ড ফুটার */}
       {!currentBook && (
-        <footer className="mt-auto border-t border-library-border dark:border-library-darkBorder bg-white dark:bg-library-darkCard py-8 px-4 text-center text-xs text-library-textMuted dark:text-library-darkTextMuted space-y-3">
+        <footer className="mt-auto border-t border-library-border dark:border-library-darkBorder bg-white dark:bg-library-darkCard py-8 px-4 text-center text-xs text-library-textMuted dark:text-library-darkTextMuted space-y-4">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             
             <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function App() {
             </div>
 
             <p className="text-xs">
-              ডিজিটাল বাংলা বই সংকলন | আব্দুল্লাহ ইয়াছিন শরীফী ও সীরাহ পড়ি টিম
+              ডিজিটাল বাংলা বই সংকলন | ইসলামিক ও শিক্ষামূলক ই-বুক রিডার
             </p>
 
             <div className="flex items-center gap-4 text-xs font-medium">
@@ -292,6 +292,16 @@ export default function App() {
               </span>
             </div>
 
+          </div>
+
+          {/* অ্যাপ ক্রিয়েটর ক্রেডিট */}
+          <div className="max-w-7xl mx-auto pt-4 border-t border-library-border/50 dark:border-library-darkBorder/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <p className="font-medium text-library-text dark:text-library-darkText">
+              Apps Created by <span className="font-bold text-emerald-700 dark:text-library-accent">মো. পারভেজ রানা পলাশ</span>
+            </p>
+            <p className="text-[11px] opacity-75">
+              সর্বস্বত্ব সংরক্ষিত © ২০২৬ আমার বাংলা লাইব্রেরি
+            </p>
           </div>
         </footer>
       )}

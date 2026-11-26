@@ -50,9 +50,15 @@ export default function Dashboard({
         <div className="absolute bottom-0 left-0 -mb-12 -ml-12 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-library-accent/20 text-library-accent border border-library-accent/30">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>প্রগ্রেসিভ ডিজিটাল লাইব্রেরি</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-library-accent/20 text-library-accent border border-library-accent/30">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>প্রগ্রেসিভ ডিজিটাল লাইব্রেরি</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15 backdrop-blur shadow-2xs">
+              <span className="opacity-90">Apps Created by:</span>
+              <span className="font-bold text-amber-300">মো. পারভেজ রানা পলাশ</span>
+            </div>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">

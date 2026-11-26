@@ -254,29 +254,32 @@ export default function ReaderToolbar({
             </button>
           </form>
 
-          {/* জুম কন্ট্রোলস (শুধুমাত্র PDF মোডে) */}
+          {/* ফ্রন্ট / জুম বড়-ছোট কন্ট্রোলস (PDF পড়ার সময় লেখা বড়/ছোট করা) */}
           {mode === 'pdf' && (
-            <div className="hidden sm:flex items-center gap-1 bg-gray-100 dark:bg-library-darkBorder/60 rounded-xl p-0.5">
+            <div className="flex items-center gap-0.5 bg-gray-100 dark:bg-gray-800 rounded-xl p-0.5 border border-library-border/60 dark:border-library-darkBorder/60 shadow-2xs">
               <button
-                onClick={() => onZoomChange(Math.max(0.7, zoomScale - 0.15))}
-                className="p-1.5 rounded-lg text-library-textMuted hover:text-library-text dark:hover:text-library-darkText hover:bg-white dark:hover:bg-library-darkCard transition"
-                title="জুম আউট"
+                type="button"
+                onClick={() => onZoomChange(Math.max(0.6, Number((zoomScale - 0.15).toFixed(2))))}
+                className="px-2 py-1 rounded-lg text-xs font-bold text-library-text dark:text-library-darkText hover:bg-white dark:hover:bg-library-darkCard transition active:scale-95"
+                title="ফ্রন্ট / পেজ ছোট করুন (A-)"
               >
-                <ZoomOut className="w-3.5 h-3.5" />
+                A-
               </button>
               <button
+                type="button"
                 onClick={() => onZoomChange(1.0)}
-                className="px-1.5 py-1 text-[11px] font-mono text-library-textMuted dark:text-library-darkTextMuted hover:text-library-text"
-                title="স্বাভাবিক আকার (Fit Width)"
+                className="px-1.5 py-1 text-[11px] font-mono font-bold text-library-textMuted dark:text-library-darkTextMuted hover:text-library-text transition"
+                title="স্বাভাবিক ফিট আকার (১০০%)"
               >
                 {Math.round(zoomScale * 100)}%
               </button>
               <button
-                onClick={() => onZoomChange(Math.min(2.5, zoomScale + 0.15))}
-                className="p-1.5 rounded-lg text-library-textMuted hover:text-library-text dark:hover:text-library-darkText hover:bg-white dark:hover:bg-library-darkCard transition"
-                title="জুম ইন"
+                type="button"
+                onClick={() => onZoomChange(Math.min(3.0, Number((zoomScale + 0.15).toFixed(2))))}
+                className="px-2 py-1 rounded-lg text-xs font-bold text-library-primary dark:text-library-accent hover:bg-white dark:hover:bg-library-darkCard transition active:scale-95"
+                title="ফ্রন্ট / পেজ বড় করুন (A+)"
               >
-                <ZoomIn className="w-3.5 h-3.5" />
+                A+
               </button>
             </div>
           )}

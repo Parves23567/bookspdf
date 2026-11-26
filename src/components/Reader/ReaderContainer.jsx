@@ -247,6 +247,7 @@ export default function ReaderContainer({
             pageNum={currentPage}
             totalPages={totalPages}
             zoomScale={zoomScale}
+            onZoomChange={setZoomScale}
             themeFilter={themeFilter}
             onPageChange={handlePageChange}
             onToggleToolbars={() => setToolbarsVisible(prev => !prev)}

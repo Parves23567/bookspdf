@@ -6,7 +6,8 @@ export default function PdfViewer({
   doc,
   pageNum,
   totalPages,
-  zoomScale,
+  zoomScale = 1.0,
+  onZoomChange,
   themeFilter,
   onPageChange,
   onToggleToolbars
@@ -125,7 +126,7 @@ export default function PdfViewer({
           onToggleToolbars();
         }
       }}
-      className={`relative flex-1 w-full h-full flex items-start sm:items-center justify-center p-0 sm:p-2 md:p-3 overflow-x-hidden overflow-y-auto select-none transition-colors ${filterClass}`}
+      className={`relative flex-1 w-full h-full flex items-start sm:items-center justify-center p-0 sm:p-2 md:p-3 overflow-x-auto overflow-y-auto select-none transition-colors ${filterClass}`}
     >
       {/* লোডিং স্পিনার */}
       {loading && (
@@ -159,6 +160,38 @@ export default function PdfViewer({
           ref={canvasRef}
           className="block mx-auto max-w-full h-auto shadow-sm"
         />
+      </div>
+
+      {/* মোবাইল ও ডেক্সটপ ফ্লোটিং ফ্রন্ট / জুম কন্ট্রোলার (A- / ১০০% / A+) */}
+      <div 
+        className="fixed bottom-16 right-3 sm:right-6 z-30 flex items-center gap-1 bg-white/95 dark:bg-library-darkCard/95 backdrop-blur-md px-2 py-1.5 rounded-full shadow-lg border border-library-border/80 dark:border-library-darkBorder/80 select-none transition-all hover:scale-105"
+        onClick={(e) => e.stopPropagation()}
+        title="PDF ফ্রন্ট সাইজ / জুম নিয়ন্ত্রণ"
+      >
+        <button
+          type="button"
+          onClick={() => onZoomChange && onZoomChange(Math.max(0.6, Number((zoomScale - 0.15).toFixed(2))))}
+          className="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs bg-gray-100 dark:bg-gray-800 text-library-text dark:text-library-darkText hover:bg-gray-200 dark:hover:bg-gray-700 transition active:scale-95"
+          title="লেখা ছোট করুন (A-)"
+        >
+          A-
+        </button>
+        <button
+          type="button"
+          onClick={() => onZoomChange && onZoomChange(1.0)}
+          className="text-[11px] font-mono font-bold px-1.5 text-library-textMuted dark:text-library-darkTextMuted hover:text-library-text transition"
+          title="স্বাভাবিক ফিট আকার (১০০%)"
+        >
+          {Math.round(zoomScale * 100)}%
+        </button>
+        <button
+          type="button"
+          onClick={() => onZoomChange && onZoomChange(Math.min(3.0, Number((zoomScale + 0.15).toFixed(2))))}
+          className="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs bg-library-primary text-white dark:bg-library-accent dark:text-library-primaryDark hover:opacity-90 transition shadow-2xs active:scale-95"
+          title="লেখা বড় করুন (A+)"
+        >
+          A+
+        </button>
       </div>
 
       {/* ডেক্সটপ নেভিগেশন ফ্লোটিং বাটন (সহজে ক্লিক করার জন্য) */}
